@@ -1,0 +1,223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Happy Birthday Cris!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Courier+Prime&family=Inter:wght@300;600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-color: #0b0b0b;
+            --card-bg: #141414;
+            --accent: #ffffff;
+            --text-gray: #888888;
+        }
+
+        * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+
+        body, html {
+            margin: 0; padding: 0;
+            width: 100%; height: 100%;
+            background-color: var(--bg-color);
+            color: white;
+            font-family: 'Inter', sans-serif;
+            overflow: hidden;
+        }
+
+        #login-screen {
+            position: fixed; inset: 0;
+            background: var(--bg-color);
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center;
+            z-index: 100; padding: 20px;
+            text-align: center;
+            transition: opacity 0.5s ease;
+        }
+
+        input {
+            background: #1a1a1a; border: 1px solid #333;
+            color: white; padding: 15px; margin: 10px 0;
+            border-radius: 12px; width: 85%; max-width: 320px;
+            font-size: 16px; outline: none;
+        }
+
+        input[type="date"]::-webkit-calendar-picker-indicator { filter: invert(1); }
+
+        button.start-btn {
+            background: white; color: black;
+            border: none; padding: 15px 50px;
+            border-radius: 30px; font-weight: bold;
+            margin-top: 25px; cursor: pointer;
+            letter-spacing: 2px;
+            box-shadow: 0 0 15px rgba(255,255,255,0.2);
+        }
+
+        #main-stage { display: none; height: 100vh; width: 100vw; position: relative; }
+
+        .card-container {
+            position: relative; width: 100%; height: 100%;
+            display: flex; justify-content: center; align-items: center;
+        }
+
+        .card {
+            position: absolute; width: 88%; height: 78%;
+            background: var(--card-bg);
+            border-radius: 24px; padding: 25px;
+            box-shadow: 0 25px 50px rgba(0,0,0,0.9);
+            overflow-y: auto;
+            transition: transform 0.7s cubic-bezier(0.19, 1, 0.22, 1), opacity 0.6s;
+            display: flex; flex-direction: column;
+            border: 1px solid #222;
+        }
+
+        .message-text {
+            font-family: 'Courier Prime', monospace;
+            line-height: 1.7; font-size: 1rem;
+            white-space: pre-wrap;
+            color: #d1d1d1;
+        }
+
+        .card.hidden { opacity: 0; transform: translateX(120%) rotate(5deg); pointer-events: none; }
+        .card.active { opacity: 1; transform: translateX(0) rotate(0deg); z-index: 10; }
+        .card.prev { opacity: 0; transform: translateX(-120%) rotate(-5deg); pointer-events: none; }
+
+        .nav-btn {
+            position: absolute; bottom: 25px;
+            padding: 12px 25px; background: rgba(255,255,255,0.05);
+            border: 1px solid rgba(255,255,255,0.1);
+            color: white; border-radius: 50px;
+            font-size: 11px; z-index: 100;
+            backdrop-filter: blur(5px);
+        }
+        #next-btn { right: 25px; }
+        #prev-btn { left: 25px; display: none; }
+
+        .header-info h2 { margin: 0; font-size: 1.4rem; text-transform: uppercase; letter-spacing: 3px; }
+        .card::-webkit-scrollbar { width: 0px; }
+    </style>
+</head>
+<body>
+
+    <audio id="bg-music" loop preload="auto">
+        <source src="https://drive.google.com/uc?export=download&id=1RPWgaFG9QNuhPZJVjvHf0fpgh_BN_Rn6" type="audio/mpeg">
+    </audio>
+
+    <div id="login-screen">
+        <h1 style="letter-spacing: 8px; font-weight: 300;">ACCESS</h1>
+        <p style="color: var(--text-gray); font-size: 10px; margin-bottom: 20px;">IDENTIFICATION REQUIRED</p>
+        <input type="text" id="nameInput" placeholder="Full Name">
+        <input type="date" id="bdayInput">
+        <input type="number" id="ageInput" placeholder="Current Age">
+        <button class="start-btn" onclick="startExperience()">INITIATE</button>
+    </div>
+
+    <div id="main-stage">
+        <div class="card-container" id="swipe-area">
+            <div class="card active" id="card1">
+                <div class="header-info" style="border-bottom: 1px solid #222; margin-bottom: 20px; padding-bottom: 15px;">
+                    <h2>FROM: JEYSI</h2>
+                    <p style="font-size: 11px; color: #666; margin-top: 5px;">HAPPY BIRTHDAY BRO</p>
+                </div>
+                <div class="message-text" id="msg1"></div>
+            </div>
+            <div class="card hidden" id="card2">
+                <div class="header-info" style="border-bottom: 1px solid #222; margin-bottom: 20px; padding-bottom: 15px;">
+                    <h2>FROM: HJ</h2>
+                    <p style="font-size: 11px; color: #666; margin-top: 5px;">STAY ICONIC</p>
+                </div>
+                <div class="message-text" id="msg2"></div>
+            </div>
+        </div>
+        <button id="prev-btn" class="nav-btn" onclick="showCard(1)">BACK</button>
+        <button id="next-btn" class="nav-btn" onclick="showCard(2)">NEXT</button>
+    </div>
+
+    <script>
+        const msg1Content = `Happy Birthday CRIS! 🥳🔥\nOmg 15 kana?? Tumanda ka na naman nang isang taon pero ‘wag masyadong greedy hindi porket 15 ka na eh pwede ka na mag-asawa ha? Focus tayo sa goal, ‘wag sa soulmate. Aral muna bago landi, unless gusto mong ako mismo mag-drag sayo pabalik sa school.\n\nI just wanna say thank you kasi dahil sa inyo, nakalimutan ko na kung paano umuwi mag-isa. Like, literal na kasalanan niyo ‘to. Alangan namang kasalanan ng kapitbahay nyo(joke) tapos pag may kasabay akong iba, feel ko ang awkward, parang may kulang parang kailangan talaga nakadikit ako sa inyo 24/7. Never din ako gumagala nang wala ka, so basically, ikaw yung attachment ko sa totoong buhay. Thank you for showing me yung true definition ng friendship, kahit minsan questionable yung choices natin sa buhay. 💀\n\nEvery time na down ako, lagi kang nandyan para damayan ako. Pero honestly, alam ko kasi na wala akong ibang malalapitan kundi kayo ni HJ.\n\nSalamat sa pagiging sandigan ko at sa pagpapalakas sa akin. You really made me a better person, or at least a person who knows how to have fun.\nStay iconic, stay humble (kahit mahirap), and please lang, ‘wag ka munang mag-retire sa friendship natin. More gala, more chismis, more libre and more birthdays to come!\n\nHELL YEAHH! Happy Birthday! 🎂✨🤙\n\n- John Cris Refuerzo\n\n Swipe mo para sa isa pang message.`;
+
+        const msg2Content = `HAPPY BIRTHDAY dawgg mahal na mahal ka namin and masaya kami na 15 years old ka na tapos 4 years nalang legal ka na😏 alam ko naman na bading ka eh pero tatanggapin pa rin namin kahit gaano ka kabading boi tinatanggap namin ang mga bading kaya tatanggapin ka rin namin and alam namin na magiging SUCKcess ang iyong buhay\nkaya nga\n\n"Build your own empire, protect your peace, and master your own destiny. Success isn’t given, it’s earned. The world is yours to conquer."\n\nand ito pa\n\nwhatever you do at the crossroads,\nkeep moving forward\n\n- Hann jhan Zuñiga`;
+
+        function typeWriter(elementId, text, speed) {
+            let i = 0;
+            const element = document.getElementById(elementId);
+            element.innerHTML = "";
+            function type() {
+                if (i < text.length) {
+                    element.innerHTML += text.charAt(i);
+                    i++;
+                    setTimeout(type, speed);
+                }
+            }
+            type();
+        }
+
+        function startExperience() {
+            const name = document.getElementById('nameInput').value;
+            const bday = document.getElementById('bdayInput').value;
+            const age = document.getElementById('ageInput').value;
+
+            if(!name || !bday || !age) {
+                alert("Please complete the ID details.");
+                return;
+            }
+
+            // --- CRITICAL AUDIO FIX ---
+            const audio = document.getElementById('bg-music');
+            
+            // Re-load the audio then play
+            audio.load();
+            audio.play().then(() => {
+                console.log("Audio playing successfully");
+            }).catch(error => {
+                console.log("Audio failed to play automatically: ", error);
+            });
+
+            // Transition
+            document.getElementById('login-screen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('login-screen').style.display = 'none';
+                document.getElementById('main-stage').style.display = 'block';
+                typeWriter('msg1', msg1Content, 40);
+            }, 500);
+        }
+
+        function showCard(cardNumber) {
+            const c1 = document.getElementById('card1');
+            const c2 = document.getElementById('card2');
+            const nextBtn = document.getElementById('next-btn');
+            const prevBtn = document.getElementById('prev-btn');
+
+            if (cardNumber === 2) {
+                c1.classList.replace('active', 'prev');
+                c2.classList.replace('hidden', 'active');
+                nextBtn.style.display = 'none';
+                prevBtn.style.display = 'block';
+                if(document.getElementById('msg2').innerHTML === "") {
+                    typeWriter('msg2', msg2Content, 40);
+                }
+            } else {
+                c2.classList.replace('active', 'hidden');
+                c1.classList.replace('prev', 'active');
+                nextBtn.style.display = 'block';
+                prevBtn.style.display = 'none';
+            }
+        }
+
+        // SWIPE HANDLER
+        let touchstartX = 0;
+        let touchendX = 0;
+        const swipeArea = document.getElementById('swipe-area');
+
+        swipeArea.addEventListener('touchstart', e => {
+            touchstartX = e.changedTouches[0].screenX;
+        }, {passive: true});
+
+        swipeArea.addEventListener('touchend', e => {
+            touchendX = e.changedTouches[0].screenX;
+            if (touchendX < touchstartX - 50) showCard(2);
+            if (touchendX > touchstartX + 50) showCard(1);
+        }, {passive: true});
+    </script>
+</body>
+          </html>
+
