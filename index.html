@@ -24,6 +24,7 @@
             overflow: hidden;
         }
 
+        /* Fullscreen Login */
         #login-screen {
             position: fixed; inset: 0;
             background: var(--bg-color);
@@ -99,7 +100,7 @@
 <body>
 
     <audio id="bg-music" loop preload="auto">
-        <source src="https://drive.google.com/uc?export=download&id=1RPWgaFG9QNuhPZJVjvHf0fpgh_BN_Rn6" type="audio/mpeg">
+        <source src="https://files.catbox.moe/1b6bjo.mp3" type="audio/mpeg">
     </audio>
 
     <div id="login-screen">
@@ -135,7 +136,7 @@
     <script>
         const msg1Content = `Happy Birthday CRIS! 🥳🔥\nOmg 15 kana?? Tumanda ka na naman nang isang taon pero ‘wag masyadong greedy hindi porket 15 ka na eh pwede ka na mag-asawa ha? Focus tayo sa goal, ‘wag sa soulmate. Aral muna bago landi, unless gusto mong ako mismo mag-drag sayo pabalik sa school.\n\nI just wanna say thank you kasi dahil sa inyo, nakalimutan ko na kung paano umuwi mag-isa. Like, literal na kasalanan niyo ‘to. Alangan namang kasalanan ng kapitbahay nyo(joke) tapos pag may kasabay akong iba, feel ko ang awkward, parang may kulang parang kailangan talaga nakadikit ako sa inyo 24/7. Never din ako gumagala nang wala ka, so basically, ikaw yung attachment ko sa totoong buhay. Thank you for showing me yung true definition ng friendship, kahit minsan questionable yung choices natin sa buhay. 💀\n\nEvery time na down ako, lagi kang nandyan para damayan ako. Pero honestly, alam ko kasi na wala akong ibang malalapitan kundi kayo ni HJ.\n\nSalamat sa pagiging sandigan ko at sa pagpapalakas sa akin. You really made me a better person, or at least a person who knows how to have fun.\nStay iconic, stay humble (kahit mahirap), and please lang, ‘wag ka munang mag-retire sa friendship natin. More gala, more chismis, more libre and more birthdays to come!\n\nHELL YEAHH! Happy Birthday! 🎂✨🤙\n\n- John Cris Refuerzo\n\n Swipe mo para sa isa pang message.`;
 
-        const msg2Content = `HAPPY BIRTHDAY dawgg mahal na mahal ka namin and masaya kami na 15 years old ka na tapos 4 years nalang legal ka na😏 alam ko naman na bading ka eh pero tatanggapin pa rin namin kahit gaano ka kabading boi tinatanggap namin ang mga bading kaya tatanggapin ka rin namin and alam namin na magiging SUCKcess ang iyong buhay\nkaya nga\n\n"Build your own empire, protect your peace, and master your own destiny. Success isn’t given, it’s earned. The world is yours to conquer."\n\nand ito pa\n\nwhatever you do at the crossroads,\nkeep moving forward\n\n- Hann jhan Zuñiga`;
+        const msg2Content = `HAPPY BIRTHDAY dawgg mahal na mahal ka namin and masaya kami na 15 years old ka na tapos 3 years nalang legal ka na😏 alam ko naman na bading ka eh pero tatanggapin pa rin namin kahit gaano ka kabading boi tinatanggap namin ang mga bading kaya tatanggapin ka rin namin and alam namin na magiging SUCKcess ang iyong buhay\nkaya nga\n\n"Build your own empire, protect your peace, and master your own destiny. Success isn’t given, it’s earned. The world is yours to conquer."\n\nand ito pa\n\nwhatever you do at the crossroads,\nkeep moving forward\n\n- Hann jhan Zuñiga`;
 
         function typeWriter(elementId, text, speed) {
             let i = 0;
@@ -161,15 +162,10 @@
                 return;
             }
 
-            // --- CRITICAL AUDIO FIX ---
+            // --- AUDIO PLAYBACK ---
             const audio = document.getElementById('bg-music');
-            
-            // Re-load the audio then play
-            audio.load();
-            audio.play().then(() => {
-                console.log("Audio playing successfully");
-            }).catch(error => {
-                console.log("Audio failed to play automatically: ", error);
+            audio.play().catch(error => {
+                console.log("Autoplay blocked, but user click should trigger it.");
             });
 
             // Transition
@@ -219,5 +215,4 @@
         }, {passive: true});
     </script>
 </body>
-          </html>
-
+</html>
